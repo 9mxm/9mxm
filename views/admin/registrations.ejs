@@ -1,0 +1,85 @@
+<% const pageTitle = 'إدارة التسجيلات'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-admin') %>
+
+<main class="flex-1 max-w-7xl mx-auto px-4 py-6">
+  <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+    <h1 class="text-2xl font-black text-brand-900">التسجيلات (<%= registrations.length %>)</h1>
+    <a href="/admin/export/registrations.csv" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 text-sm">⬇ تصدير CSV</a>
+  </div>
+
+  <!-- فلاتر البحث -->
+  <form method="GET" class="bg-white rounded-xl card-shadow p-4 mb-4 grid md:grid-cols-4 gap-3">
+    <input name="search" value="<%= filters.search %>" placeholder="بحث (اسم، رقم، جوال)..."
+      class="px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 outline-none">
+    <select name="status" class="px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 outline-none">
+      <option value="">كل الحالات</option>
+      <% ['pending', 'awaiting_payment', 'paid', 'active', 'expired', 'cancelled'].forEach(function(s) { %>
+        <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= helpers.statusLabel(s) %></option>
+      <% }); %>
+    </select>
+    <select name="sport" class="px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 outline-none">
+      <option value="">كل الرياضات</option>
+      <% sports.forEach(function(sp) { %>
+        <option value="<%= sp.id %>" <%= String(filters.sport) === String(sp.id) ? 'selected' : '' %>><%= sp.name_ar %></option>
+      <% }); %>
+    </select>
+    <button class="px-4 py-2 rounded-lg gradient-brand text-white font-bold">بحث</button>
+  </form>
+
+  <!-- الجدول -->
+  <div class="bg-white rounded-xl card-shadow overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th class="text-right p-3">الرقم</th>
+            <th class="text-right p-3">الطالب</th>
+            <th class="text-right p-3">ولي الأمر</th>
+            <th class="text-right p-3">الرياضة</th>
+            <th class="text-right p-3">الموعد</th>
+            <th class="text-right p-3">المبلغ</th>
+            <th class="text-right p-3">الحالة</th>
+            <th class="text-right p-3">التاريخ</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          <% if (registrations.length === 0) { %>
+            <tr><td colspan="9" class="p-12 text-center text-slate-400">لا توجد تسجيلات</td></tr>
+          <% } %>
+          <% registrations.forEach(function(r) { %>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-mono text-xs" dir="ltr"><%= r.reference %></td>
+              <td class="p-3">
+                <div class="font-bold"><%= r.student_name %></div>
+                <div class="text-xs text-slate-500"><%= r.student_age %> سنة · <%= r.student_gender === 'male' ? 'ذكر' : 'أنثى' %></div>
+              </td>
+              <td class="p-3">
+                <div class="text-xs"><%= r.parent_name %></div>
+                <div class="text-xs text-slate-500" dir="ltr"><%= r.parent_phone %></div>
+              </td>
+              <td class="p-3"><%= r.sport_icon %> <%= r.sport_name %></td>
+              <td class="p-3 text-xs">
+                <%= helpers.DAY_LABELS[r.day_group] %><br>
+                <span class="text-slate-500"><%= helpers.formatTime(r.start_time) %></span>
+              </td>
+              <td class="p-3 font-bold text-brand-gold whitespace-nowrap"><%= r.total_amount.toLocaleString('ar-EG') %></td>
+              <td class="p-3">
+                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border <%= helpers.statusColor(r.status) %>">
+                  <%= helpers.statusLabel(r.status) %>
+                </span>
+              </td>
+              <td class="p-3 text-xs text-slate-500 whitespace-nowrap"><%= new Date(r.created_at).toLocaleDateString('ar-EG') %></td>
+              <td class="p-3">
+                <a href="/admin/registrations/<%= r.id %>" class="text-brand-600 hover:underline text-xs font-bold">تفاصيل ←</a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer-admin') %>

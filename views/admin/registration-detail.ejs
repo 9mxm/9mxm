@@ -1,0 +1,137 @@
+<% const pageTitle = 'تفاصيل التسجيل ' + reg.reference; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-admin') %>
+
+<main class="flex-1 max-w-5xl mx-auto px-4 py-6">
+  <div class="mb-4">
+    <a href="/admin/registrations" class="text-sm text-brand-600 hover:underline">← العودة للقائمة</a>
+  </div>
+
+  <div class="bg-white rounded-xl card-shadow overflow-hidden mb-6">
+    <div class="gradient-brand text-white p-5 flex items-center justify-between flex-wrap gap-3">
+      <div>
+        <div class="text-xs text-slate-300">رقم التسجيل</div>
+        <div class="text-xl font-black" dir="ltr"><%= reg.reference %></div>
+      </div>
+      <div class="text-left">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border <%= helpers.statusColor(reg.status) %>">
+          <%= helpers.statusLabel(reg.status) %>
+        </span>
+      </div>
+    </div>
+
+    <div class="p-5 grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold text-brand-900 mb-2">👤 الطالب</h3>
+        <dl class="text-sm space-y-1.5 bg-slate-50 p-3 rounded-lg">
+          <div class="flex justify-between"><dt class="text-slate-500">الاسم</dt><dd class="font-bold"><%= reg.student_name %></dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">العمر</dt><dd><%= reg.student_age %> سنة</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">الجنس</dt><dd><%= reg.student_gender === 'male' ? 'ذكر' : 'أنثى' %></dd></div>
+          <% if (reg.health_notes) { %>
+            <div class="pt-2 border-t"><dt class="text-slate-500 text-xs">ملاحظات صحية:</dt><dd class="text-amber-700"><%= reg.health_notes %></dd></div>
+          <% } %>
+        </dl>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-brand-900 mb-2">👨‍👩‍👧 ولي الأمر</h3>
+        <dl class="text-sm space-y-1.5 bg-slate-50 p-3 rounded-lg">
+          <div class="flex justify-between"><dt class="text-slate-500">الاسم</dt><dd class="font-bold"><%= reg.parent_name %></dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">الجوال</dt><dd dir="ltr">
+            <a href="tel:<%= reg.parent_phone %>" class="text-brand-600 hover:underline"><%= reg.parent_phone %></a>
+            <a href="https://wa.me/966<%= reg.parent_phone.slice(1) %>" target="_blank" class="text-green-600 mr-1">📱</a>
+          </dd></div>
+          <% if (reg.parent_email) { %>
+            <div class="flex justify-between"><dt class="text-slate-500">البريد</dt><dd class="text-xs" dir="ltr"><%= reg.parent_email %></dd></div>
+          <% } %>
+          <% if (reg.national_id) { %>
+            <div class="flex justify-between"><dt class="text-slate-500">الهوية</dt><dd class="text-xs" dir="ltr"><%= reg.national_id %></dd></div>
+          <% } %>
+        </dl>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-brand-900 mb-2">⚽ الرياضة والموعد</h3>
+        <dl class="text-sm space-y-1.5 bg-slate-50 p-3 rounded-lg">
+          <div class="flex justify-between"><dt class="text-slate-500">الرياضة</dt><dd class="font-bold"><%= reg.sport_icon %> <%= reg.sport_name %></dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">الأيام</dt><dd><%= helpers.DAY_LABELS[reg.day_group] %></dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">الوقت</dt><dd><%= helpers.formatTime(reg.start_time) %> - <%= helpers.formatTime(reg.end_time) %></dd></div>
+        </dl>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-brand-900 mb-2">💰 الدفع</h3>
+        <dl class="text-sm space-y-1.5 bg-slate-50 p-3 rounded-lg">
+          <div class="flex justify-between"><dt class="text-slate-500">عدد الأشهر</dt><dd><%= reg.package_months %></dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">المبلغ</dt><dd class="font-black text-brand-gold text-lg"><%= reg.total_amount.toLocaleString('ar-EG') %> ر.س</dd></div>
+          <% if (reg.payment_receipt) { %>
+            <div class="pt-2 border-t">
+              <a href="<%= reg.payment_receipt %>" target="_blank" class="inline-block px-3 py-1 rounded bg-brand-600 text-white text-xs">📎 عرض الإيصال</a>
+            </div>
+          <% } else { %>
+            <div class="pt-2 border-t text-xs text-amber-700">⚠️ لم يتم رفع إيصال الدفع</div>
+          <% } %>
+          <% if (reg.payment_note) { %>
+            <div class="text-xs"><strong>ملاحظة:</strong> <%= reg.payment_note %></div>
+          <% } %>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- إجراءات الإدارة -->
+  <div class="bg-white rounded-xl card-shadow p-5 mb-6">
+    <h3 class="font-bold text-brand-900 mb-4">إجراءات الإدارة</h3>
+    <form method="POST" action="/admin/registrations/<%= reg.id %>/status" class="space-y-3">
+      <div class="grid md:grid-cols-2 gap-3">
+        <select name="status" class="px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 outline-none">
+          <% ['pending', 'awaiting_payment', 'paid', 'active', 'expired', 'cancelled'].forEach(function(s) { %>
+            <option value="<%= s %>" <%= reg.status === s ? 'selected' : '' %>><%= helpers.statusLabel(s) %></option>
+          <% }); %>
+        </select>
+        <input type="text" name="admin_note" value="<%= reg.admin_note || '' %>" placeholder="ملاحظة إدارية (اختياري)"
+          class="px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 outline-none">
+      </div>
+      <button class="px-5 py-2 rounded-lg gradient-brand text-white font-bold">حفظ التغييرات</button>
+    </form>
+  </div>
+
+  <!-- الحضور -->
+  <div class="bg-white rounded-xl card-shadow p-5">
+    <h3 class="font-bold text-brand-900 mb-4">📋 سجل الحضور</h3>
+
+    <form method="POST" action="/admin/registrations/<%= reg.id %>/attendance" class="grid md:grid-cols-4 gap-2 mb-4 p-3 bg-slate-50 rounded-lg">
+      <input type="date" name="session_date" required class="px-3 py-2 rounded border border-slate-300">
+      <select name="status" class="px-3 py-2 rounded border border-slate-300">
+        <option value="present">حضور</option>
+        <option value="absent">غياب</option>
+        <option value="late">متأخر</option>
+        <option value="excused">معذور</option>
+      </select>
+      <input type="text" name="note" placeholder="ملاحظة" class="px-3 py-2 rounded border border-slate-300">
+      <button class="px-3 py-2 rounded bg-brand-600 text-white font-bold text-sm">+ إضافة</button>
+    </form>
+
+    <% if (attendance.length === 0) { %>
+      <div class="text-center text-slate-400 text-sm py-6">لا يوجد سجل حضور بعد</div>
+    <% } else { %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-100"><tr><th class="text-right p-2">التاريخ</th><th class="text-right p-2">الحالة</th><th class="text-right p-2">ملاحظة</th><th class="text-right p-2">المسجِّل</th></tr></thead>
+          <tbody class="divide-y">
+            <% attendance.forEach(function(a) { %>
+              <tr>
+                <td class="p-2"><%= a.session_date %></td>
+                <td class="p-2"><%= { present: '✅ حضور', absent: '❌ غياب', late: '⏰ متأخر', excused: '🟡 معذور' }[a.status] %></td>
+                <td class="p-2 text-slate-600"><%= a.note || '-' %></td>
+                <td class="p-2 text-slate-500 text-xs"><%= a.recorded_by_name || '-' %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer-admin') %>

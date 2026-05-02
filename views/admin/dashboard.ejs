@@ -1,0 +1,89 @@
+<% const pageTitle = 'لوحة التحكم'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-admin') %>
+
+<main class="flex-1 max-w-7xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-black text-brand-900 mb-6">نظرة عامة</h1>
+
+  <!-- الإحصائيات -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-xl card-shadow p-4 border-r-4 border-brand-600">
+      <div class="text-xs text-slate-500 mb-1">إجمالي التسجيلات</div>
+      <div class="text-3xl font-black text-brand-900"><%= stats.total_registrations.toLocaleString('ar-EG') %></div>
+    </div>
+    <div class="bg-white rounded-xl card-shadow p-4 border-r-4 border-amber-500">
+      <div class="text-xs text-slate-500 mb-1">قيد المراجعة</div>
+      <div class="text-3xl font-black text-amber-600"><%= stats.pending.toLocaleString('ar-EG') %></div>
+    </div>
+    <div class="bg-white rounded-xl card-shadow p-4 border-r-4 border-orange-500">
+      <div class="text-xs text-slate-500 mb-1">بانتظار الدفع</div>
+      <div class="text-3xl font-black text-orange-600"><%= stats.awaiting.toLocaleString('ar-EG') %></div>
+    </div>
+    <div class="bg-white rounded-xl card-shadow p-4 border-r-4 border-emerald-500">
+      <div class="text-xs text-slate-500 mb-1">مدفوع/نشط</div>
+      <div class="text-3xl font-black text-emerald-600"><%= stats.paid.toLocaleString('ar-EG') %></div>
+    </div>
+    <div class="bg-white rounded-xl card-shadow p-4 col-span-2 md:col-span-2">
+      <div class="text-xs text-slate-500 mb-1">إجمالي الإيرادات</div>
+      <div class="text-3xl font-black text-gradient-gold"><%= stats.total_revenue.toLocaleString('ar-EG') %> ريال</div>
+    </div>
+    <div class="bg-white rounded-xl card-shadow p-4">
+      <div class="text-xs text-slate-500 mb-1">عدد الطلاب</div>
+      <div class="text-3xl font-black text-brand-900"><%= stats.students_count.toLocaleString('ar-EG') %></div>
+    </div>
+    <div class="bg-white rounded-xl card-shadow p-4">
+      <div class="text-xs text-slate-500 mb-1">أولياء الأمور</div>
+      <div class="text-3xl font-black text-brand-900"><%= stats.parents_count.toLocaleString('ar-EG') %></div>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-6">
+    <!-- آخر التسجيلات -->
+    <div class="lg:col-span-2 bg-white rounded-xl card-shadow overflow-hidden">
+      <div class="px-5 py-3 border-b flex justify-between items-center">
+        <h2 class="font-bold text-brand-900">آخر التسجيلات</h2>
+        <a href="/admin/registrations" class="text-sm text-brand-600 hover:underline">عرض الكل ←</a>
+      </div>
+      <div class="divide-y">
+        <% if (recentRegs.length === 0) { %>
+          <div class="p-8 text-center text-slate-400 text-sm">لا توجد تسجيلات بعد</div>
+        <% } %>
+        <% recentRegs.forEach(function(r) { %>
+          <a href="/admin/registrations/<%= r.id %>" class="flex items-center justify-between gap-3 p-4 hover:bg-slate-50">
+            <div class="min-w-0">
+              <div class="font-bold text-brand-900 truncate"><%= r.student_name %></div>
+              <div class="text-xs text-slate-500"><%= r.sport_name %> · <span dir="ltr"><%= r.parent_phone %></span></div>
+            </div>
+            <div class="text-left flex-shrink-0">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border <%= helpers.statusColor(r.status) %>"><%= helpers.statusLabel(r.status) %></span>
+              <div class="text-[10px] text-slate-400 mt-1" dir="ltr"><%= r.reference %></div>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+
+    <!-- الرياضات الأكثر إقبالًا -->
+    <div class="bg-white rounded-xl card-shadow overflow-hidden">
+      <div class="px-5 py-3 border-b">
+        <h2 class="font-bold text-brand-900">الرياضات الأكثر إقبالًا</h2>
+      </div>
+      <div class="p-4 space-y-3">
+        <% if (topSports.length === 0) { %>
+          <div class="text-center text-slate-400 text-sm py-4">لا توجد بيانات</div>
+        <% } %>
+        <% topSports.forEach(function(s) { %>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl"><%= s.icon %></span>
+              <span class="font-bold text-sm"><%= s.name_ar %></span>
+            </div>
+            <span class="text-sm text-slate-500"><%= s.reg_count %> طالب</span>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer-admin') %>

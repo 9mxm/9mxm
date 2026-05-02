@@ -1,0 +1,259 @@
+<% const pageTitle = 'تسجيل جديد'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-public') %>
+
+<main class="flex-1">
+  <section class="gradient-brand text-white py-10">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h1 class="text-3xl font-black mb-2">نموذج التسجيل</h1>
+      <p class="text-slate-300">املأ البيانات التالية لإكمال التسجيل في الأكاديمية</p>
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <form method="POST" action="/register" enctype="multipart/form-data" class="space-y-6" id="regForm">
+
+      <!-- بيانات ولي الأمر -->
+      <div class="bg-white rounded-2xl card-shadow p-6">
+        <h2 class="text-lg font-bold text-brand-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-900 flex items-center justify-center text-sm">1</span>
+          بيانات ولي الأمر
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
+            <input type="text" name="parent_name" value="<%= formData.parent_name || '' %>" required
+              class="w-full px-3 py-2 rounded-lg border <%= errors.parent_name ? 'border-red-400' : 'border-slate-300' %> focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+            <% if (errors.parent_name) { %><p class="text-xs text-red-500 mt-1"><%= errors.parent_name %></p><% } %>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">رقم الجوال <span class="text-red-500">*</span></label>
+            <input type="tel" name="parent_phone" value="<%= formData.parent_phone || '' %>" required pattern="05[0-9]{8}" placeholder="05xxxxxxxx"
+              class="w-full px-3 py-2 rounded-lg border <%= errors.parent_phone ? 'border-red-400' : 'border-slate-300' %> focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none ltr-input" dir="ltr">
+            <% if (errors.parent_phone) { %><p class="text-xs text-red-500 mt-1"><%= errors.parent_phone %></p><% } %>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">رقم الهوية (اختياري)</label>
+            <input type="text" name="parent_id_number" value="<%= formData.parent_id_number || '' %>" maxlength="10"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none ltr-input" dir="ltr">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">البريد الإلكتروني (اختياري)</label>
+            <input type="email" name="parent_email" value="<%= formData.parent_email || '' %>"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none ltr-input" dir="ltr">
+          </div>
+        </div>
+      </div>
+
+      <!-- بيانات الطالب -->
+      <div class="bg-white rounded-2xl card-shadow p-6">
+        <h2 class="text-lg font-bold text-brand-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-900 flex items-center justify-center text-sm">2</span>
+          بيانات الطالب
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label class="block text-sm font-bold text-slate-700 mb-1">اسم الطالب الكامل <span class="text-red-500">*</span></label>
+            <input type="text" name="student_name" value="<%= formData.student_name || '' %>" required
+              class="w-full px-3 py-2 rounded-lg border <%= errors.student_name ? 'border-red-400' : 'border-slate-300' %> focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+            <% if (errors.student_name) { %><p class="text-xs text-red-500 mt-1"><%= errors.student_name %></p><% } %>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">العمر <span class="text-red-500">*</span></label>
+            <input type="number" id="age" name="student_age" value="<%= formData.student_age || '' %>" min="3" max="65" required
+              class="w-full px-3 py-2 rounded-lg border <%= errors.student_age ? 'border-red-400' : 'border-slate-300' %> focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+            <% if (errors.student_age) { %><p class="text-xs text-red-500 mt-1"><%= errors.student_age %></p><% } %>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">الجنس <span class="text-red-500">*</span></label>
+            <select id="gender" name="student_gender" required
+              class="w-full px-3 py-2 rounded-lg border <%= errors.student_gender ? 'border-red-400' : 'border-slate-300' %> focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+              <option value="">اختر</option>
+              <option value="male" <%= formData.student_gender === 'male' ? 'selected' : '' %>>ذكر</option>
+              <option value="female" <%= formData.student_gender === 'female' ? 'selected' : '' %>>أنثى</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظات صحية (إن وجدت)</label>
+            <textarea name="health_notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none"><%= formData.health_notes || '' %></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- اختيار الرياضة -->
+      <div class="bg-white rounded-2xl card-shadow p-6">
+        <h2 class="text-lg font-bold text-brand-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-900 flex items-center justify-center text-sm">3</span>
+          اختيار الرياضة
+        </h2>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">الرياضة <span class="text-red-500">*</span></label>
+          <select id="sport" name="sport_id" required
+            class="w-full px-3 py-2 rounded-lg border <%= errors.sport_id ? 'border-red-400' : 'border-slate-300' %> focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+            <option value="">— اختر الرياضة —</option>
+            <% sports.forEach(function(sp) { %>
+              <option value="<%= sp.id %>" data-price="<%= sp.monthly_price %>" <%= String(formData.sport_id) === String(sp.id) ? 'selected' : '' %>>
+                <%= sp.icon %> <%= sp.name_ar %> — <%= sp.monthly_price %> ريال/شهر
+              </option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+
+      <!-- اختيار الموعد -->
+      <div class="bg-white rounded-2xl card-shadow p-6">
+        <h2 class="text-lg font-bold text-brand-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-900 flex items-center justify-center text-sm">4</span>
+          اختيار الموعد
+        </h2>
+        <div id="slotsContainer" class="text-sm text-slate-500 text-center py-6">
+          أدخل بيانات الطالب واختر الرياضة لعرض المواعيد المتاحة
+        </div>
+        <input type="hidden" name="slot_id" id="slotInput" value="<%= formData.slot_id || '' %>">
+        <% if (errors.slot_id) { %><p class="text-xs text-red-500 mt-1"><%= errors.slot_id %></p><% } %>
+      </div>
+
+      <!-- الباقة والدفع -->
+      <div class="bg-white rounded-2xl card-shadow p-6">
+        <h2 class="text-lg font-bold text-brand-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-900 flex items-center justify-center text-sm">5</span>
+          الباقة والدفع
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">عدد الأشهر</label>
+            <select id="months" name="package_months" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+              <option value="1">شهر واحد</option>
+              <option value="3">3 أشهر</option>
+              <option value="6">6 أشهر</option>
+              <option value="12">سنة كاملة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">المبلغ الإجمالي</label>
+            <div id="totalAmount" class="px-3 py-2 rounded-lg bg-brand-gold/10 border border-brand-gold/30 font-black text-brand-900 text-xl">— ريال</div>
+          </div>
+        </div>
+
+        <div class="mt-5 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-900">
+          <div class="font-bold mb-2">💳 معلومات الدفع</div>
+          <p>يرجى تحويل المبلغ على الحساب البنكي التالي ثم رفع صورة الإيصال:</p>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white rounded p-3 border border-blue-200">
+            <div><span class="text-slate-500 text-xs">البنك:</span> <strong><%= settings.bank_name %></strong></div>
+            <div><span class="text-slate-500 text-xs">صاحب الحساب:</span> <strong><%= settings.bank_account_holder %></strong></div>
+            <div class="sm:col-span-2"><span class="text-slate-500 text-xs">آيبان:</span> <strong dir="ltr"><%= settings.bank_iban %></strong></div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="block text-sm font-bold text-slate-700 mb-1">صورة إيصال التحويل</label>
+          <input type="file" name="payment_receipt" accept="image/*,.pdf"
+            class="w-full px-3 py-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 file:bg-brand-600 file:text-white file:border-0 file:px-3 file:py-1 file:rounded file:ml-3 file:cursor-pointer">
+          <p class="text-xs text-slate-500 mt-1">صورة JPG/PNG أو PDF — حد أقصى 5 ميجا. يمكن إرفاقها لاحقًا أيضًا.</p>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظات الدفع (اختياري)</label>
+          <input type="text" name="payment_note" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-brand-600 outline-none">
+        </div>
+      </div>
+
+      <button type="submit" class="w-full py-4 rounded-xl bg-brand-gold text-brand-900 font-black text-lg hover:bg-yellow-400 transition shadow-lg">
+        تأكيد التسجيل ←
+      </button>
+    </form>
+  </div>
+</main>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const initialSlot = params.get('slot') || '<%= formData.slot_id || "" %>';
+  const initialSport = params.get('sport');
+  if (initialSport) document.getElementById('sport').value = initialSport;
+
+  const ageEl = document.getElementById('age');
+  const genderEl = document.getElementById('gender');
+  const sportEl = document.getElementById('sport');
+  const slotsContainer = document.getElementById('slotsContainer');
+  const slotInput = document.getElementById('slotInput');
+  const monthsEl = document.getElementById('months');
+  const totalEl = document.getElementById('totalAmount');
+
+  const DAY_LABELS = {
+    sat_mon_wed: 'السبت / الاثنين / الأربعاء',
+    sun_tue_thu: 'الأحد / الثلاثاء / الخميس',
+    fri: 'الجمعة',
+    sat_special: 'السبت'
+  };
+  const GENDER_LABELS = { male: 'ذكور', female: 'إناث', mixed: 'مختلط' };
+
+  function formatTime(t) {
+    const [h, m] = t.split(':').map(Number);
+    const p = h >= 12 ? 'م' : 'ص';
+    return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${p}`;
+  }
+
+  async function loadSlots() {
+    const sportId = sportEl.value;
+    const age = ageEl.value;
+    const gender = genderEl.value;
+    if (!sportId || !age) {
+      slotsContainer.innerHTML = '<div class="text-sm text-slate-500 text-center py-6">أدخل العمر واختر الرياضة لعرض المواعيد المتاحة</div>';
+      return;
+    }
+    slotsContainer.innerHTML = '<div class="text-sm text-slate-500 text-center py-6">جاري التحميل...</div>';
+    const res = await fetch(`/available-slots?sport_id=${sportId}&age=${age}&gender=${gender || ''}`);
+    const slots = await res.json();
+    if (!slots.length) {
+      slotsContainer.innerHTML = `
+        <div class="text-center py-6 text-slate-600">
+          <div class="text-4xl mb-2">😕</div>
+          <p>لا توجد مواعيد متاحة لهذه الرياضة في عمر <strong>${age}</strong> سنة</p>
+          <p class="text-xs mt-2">جرّب رياضة أخرى أو راجع جدول المواعيد</p>
+        </div>`;
+      return;
+    }
+    slotsContainer.innerHTML = slots.map(s => {
+      const full = s.remaining <= 0;
+      const checked = String(s.id) === String(initialSlot);
+      return `
+        <label class="block ${full ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}">
+          <input type="radio" name="slot_choice" value="${s.id}" ${full ? 'disabled' : ''} ${checked ? 'checked' : ''} class="peer sr-only" onchange="document.getElementById('slotInput').value = this.value">
+          <div class="p-4 rounded-lg border-2 border-slate-200 peer-checked:border-brand-gold peer-checked:bg-brand-gold/10 hover:border-brand-500 transition mb-2">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <div class="font-bold text-brand-900">${DAY_LABELS[s.day_group] || s.day_group}</div>
+                <div class="text-sm text-slate-600">🕐 ${formatTime(s.start_time)} - ${formatTime(s.end_time)}</div>
+                ${s.gender !== 'mixed' ? `<div class="text-xs text-slate-500 mt-1">${GENDER_LABELS[s.gender]}</div>` : ''}
+                ${s.notes ? `<div class="text-xs text-amber-700 mt-1">📌 ${s.notes}</div>` : ''}
+              </div>
+              <div class="text-left">
+                <div class="text-xs ${s.remaining <= 3 ? 'text-red-600 font-bold' : 'text-slate-500'}">
+                  ${full ? 'مكتمل' : `متبقي ${s.remaining} مقعد`}
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+      `;
+    }).join('');
+    if (initialSlot && slots.find(s => String(s.id) === String(initialSlot))) {
+      slotInput.value = initialSlot;
+    }
+  }
+
+  function updateTotal() {
+    const opt = sportEl.selectedOptions[0];
+    const price = opt ? parseInt(opt.dataset.price || '0', 10) : 0;
+    const months = parseInt(monthsEl.value, 10) || 1;
+    totalEl.textContent = price ? (price * months).toLocaleString('ar-EG') + ' ريال' : '— ريال';
+  }
+
+  ageEl.addEventListener('change', loadSlots);
+  genderEl.addEventListener('change', loadSlots);
+  sportEl.addEventListener('change', () => { loadSlots(); updateTotal(); });
+  monthsEl.addEventListener('change', updateTotal);
+  if (sportEl.value && ageEl.value) loadSlots();
+  updateTotal();
+</script>
+
+<%- include('../partials/footer') %>

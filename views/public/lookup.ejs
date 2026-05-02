@@ -1,0 +1,42 @@
+<% const pageTitle = 'استعلام عن طلب'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-public') %>
+
+<main class="flex-1">
+  <div class="max-w-xl mx-auto px-4 py-12">
+    <div class="bg-white rounded-2xl card-shadow p-6">
+      <h1 class="text-2xl font-black text-brand-900 mb-2 text-center">الاستعلام عن طلبك</h1>
+      <p class="text-center text-slate-500 text-sm mb-6">أدخل رقم التسجيل ورقم الجوال لمتابعة حالة الطلب</p>
+
+      <form method="POST" action="/lookup" class="space-y-3">
+        <input type="text" name="reference" placeholder="رقم التسجيل (مثال: F1-2605-1234)" required
+          class="w-full px-3 py-3 rounded-lg border border-slate-300 focus:border-brand-600 outline-none text-center font-bold tracking-wider" dir="ltr">
+        <input type="tel" name="phone" placeholder="رقم الجوال (05xxxxxxxx)" required pattern="05[0-9]{8}"
+          class="w-full px-3 py-3 rounded-lg border border-slate-300 focus:border-brand-600 outline-none text-center" dir="ltr">
+        <button class="w-full py-3 rounded-lg bg-brand-gold text-brand-900 font-bold hover:bg-yellow-400">بحث</button>
+      </form>
+
+      <% if (error) { %>
+        <div class="mt-4 bg-red-50 border border-red-200 text-red-700 p-3 rounded text-sm text-center"><%= error %></div>
+      <% } %>
+
+      <% if (reg) { %>
+        <div class="mt-6 border rounded-lg overflow-hidden">
+          <div class="bg-brand-900 text-white p-3 text-center">
+            <div class="text-xs text-slate-300">رقم التسجيل</div>
+            <div class="font-black text-lg" dir="ltr"><%= reg.reference %></div>
+          </div>
+          <dl class="divide-y text-sm">
+            <div class="flex justify-between p-3"><dt class="text-slate-600">الطالب</dt><dd class="font-bold"><%= reg.student_name %></dd></div>
+            <div class="flex justify-between p-3 bg-slate-50"><dt class="text-slate-600">الرياضة</dt><dd class="font-bold"><%= reg.sport_name %></dd></div>
+            <div class="flex justify-between p-3"><dt class="text-slate-600">الموعد</dt><dd class="font-bold text-left"><%= helpers.DAY_LABELS[reg.day_group] %><br><span class="text-xs"><%= helpers.formatTime(reg.start_time) %> - <%= helpers.formatTime(reg.end_time) %></span></dd></div>
+            <div class="flex justify-between p-3 bg-slate-50"><dt class="text-slate-600">المبلغ</dt><dd class="font-black text-brand-gold"><%= reg.total_amount.toLocaleString('ar-EG') %> ريال</dd></div>
+            <div class="flex justify-between p-3"><dt class="text-slate-600">الحالة</dt><dd><span class="inline-block px-3 py-1 rounded-full text-xs font-bold border <%= helpers.statusColor(reg.status) %>"><%= helpers.statusLabel(reg.status) %></span></dd></div>
+          </dl>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

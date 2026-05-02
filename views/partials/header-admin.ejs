@@ -1,0 +1,38 @@
+<header class="bg-brand-900 text-white sticky top-0 z-50 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="/admin" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-brand-gold flex items-center justify-center text-brand-900 font-black">F1</div>
+        <div class="font-bold text-sm">لوحة الإدارة</div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm">
+        <a href="/admin" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/admin' ? 'bg-white/10 text-brand-gold' : '' %>">الرئيسية</a>
+        <a href="/admin/registrations" class="px-3 py-2 rounded hover:bg-white/10 <%= path.startsWith('/admin/registrations') ? 'bg-white/10 text-brand-gold' : '' %>">التسجيلات</a>
+        <a href="/admin/slots" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/admin/slots' ? 'bg-white/10 text-brand-gold' : '' %>">المواعيد</a>
+        <a href="/admin/sports" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/admin/sports' ? 'bg-white/10 text-brand-gold' : '' %>">الرياضات</a>
+        <% if (currentUser && currentUser.role === 'super_admin') { %>
+          <a href="/admin/users" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/admin/users' ? 'bg-white/10 text-brand-gold' : '' %>">المستخدمون</a>
+        <% } %>
+        <a href="/admin/settings" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/admin/settings' ? 'bg-white/10 text-brand-gold' : '' %>">الإعدادات</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <% if (currentUser) { %>
+          <span class="hidden sm:inline text-sm text-slate-300">👤 <%= currentUser.full_name %></span>
+          <form method="POST" action="/admin/logout" class="inline">
+            <button class="text-sm px-3 py-1.5 rounded bg-red-600 hover:bg-red-700">خروج</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+    <nav class="md:hidden flex overflow-x-auto py-2 gap-1 text-sm scrollbar-thin">
+      <a href="/admin" class="px-3 py-1.5 rounded whitespace-nowrap hover:bg-white/10">الرئيسية</a>
+      <a href="/admin/registrations" class="px-3 py-1.5 rounded whitespace-nowrap hover:bg-white/10">التسجيلات</a>
+      <a href="/admin/slots" class="px-3 py-1.5 rounded whitespace-nowrap hover:bg-white/10">المواعيد</a>
+      <a href="/admin/sports" class="px-3 py-1.5 rounded whitespace-nowrap hover:bg-white/10">الرياضات</a>
+      <% if (currentUser && currentUser.role === 'super_admin') { %>
+        <a href="/admin/users" class="px-3 py-1.5 rounded whitespace-nowrap hover:bg-white/10">المستخدمون</a>
+      <% } %>
+      <a href="/admin/settings" class="px-3 py-1.5 rounded whitespace-nowrap hover:bg-white/10">الإعدادات</a>
+    </nav>
+  </div>
+</header>

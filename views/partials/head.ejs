@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' - ' : '' %><%= settings.academy_name %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Tajawal', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              900: '#0a1f4d',
+              800: '#0f2a66',
+              700: '#143280',
+              600: '#1c3f99',
+              500: '#2851b3',
+              gold: '#f5b624',
+              goldDark: '#c98e0e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Tajawal', system-ui, sans-serif; }
+    .gradient-brand { background: linear-gradient(135deg, #0a1f4d 0%, #143280 60%, #1c3f99 100%); }
+    .text-gradient-gold { background: linear-gradient(135deg, #f5b624, #c98e0e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .card-shadow { box-shadow: 0 6px 24px -8px rgba(10,31,77,0.15); }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">

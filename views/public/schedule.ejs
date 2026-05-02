@@ -1,0 +1,59 @@
+<% const pageTitle = 'جدول المواعيد'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-public') %>
+
+<main class="flex-1">
+  <section class="gradient-brand text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-4xl font-black mb-2">جدول مواعيد التدريب</h1>
+      <p class="text-slate-300"><%= settings.academy_name %> — <%= settings.branch_name %></p>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+    <% Object.keys(grouped).forEach(function(day) { %>
+      <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+        <div class="gradient-brand text-white px-6 py-4">
+          <h2 class="text-xl font-bold text-brand-gold"><%= helpers.DAY_LABELS[day] %></h2>
+        </div>
+        <div class="divide-y">
+          <% Object.keys(grouped[day]).sort().forEach(function(time) { %>
+            <div class="p-4 md:p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="px-3 py-1 rounded-full bg-brand-gold/20 text-brand-goldDark font-bold text-sm">
+                  🕐 <%= helpers.formatTime(time) %>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <% grouped[day][time].forEach(function(slot) { %>
+                  <a href="/register?sport=<%= slot.sport_id %>&slot=<%= slot.id %>" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-brand-gold/10 hover:border-brand-gold border border-slate-200 transition">
+                    <div class="text-2xl"><%= slot.sport_icon %></div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-brand-900 text-sm"><%= slot.sport_name %></div>
+                      <div class="text-xs text-slate-500">
+                        <% if (slot.age_min) { %>
+                          <%= slot.age_min %>-<%= slot.age_max %> سنة
+                        <% } %>
+                        <% if (slot.gender !== 'mixed') { %>
+                          · <%= helpers.GENDER_LABELS[slot.gender] %>
+                        <% } %>
+                      </div>
+                    </div>
+                  </a>
+                <% }); %>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    <% }); %>
+
+    <div class="text-center pt-4">
+      <a href="/register" class="inline-block px-8 py-3 rounded-lg bg-brand-gold text-brand-900 font-bold hover:bg-yellow-400 shadow-lg">
+        ابدأ التسجيل الآن ←
+      </a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

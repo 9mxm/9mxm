@@ -1,0 +1,14 @@
+<% const pageTitle = 'التسجيل مغلق'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-public') %>
+
+<main class="flex-1">
+  <div class="max-w-md mx-auto px-4 py-20 text-center">
+    <div class="text-6xl mb-4">🚫</div>
+    <h1 class="text-2xl font-black text-brand-900 mb-2">التسجيل مغلق حاليًا</h1>
+    <p class="text-slate-600 mb-6">سيتم فتح التسجيل قريبًا، تابعنا على وسائل التواصل أو اتصل بنا.</p>
+    <a href="tel:<%= settings.phone %>" class="inline-block px-5 py-2 rounded-lg bg-brand-gold text-brand-900 font-bold">📞 <%= settings.phone %></a>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

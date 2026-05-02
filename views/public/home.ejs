@@ -1,0 +1,107 @@
+<% const pageTitle = 'الرئيسية'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-public') %>
+
+<main class="flex-1">
+  <section class="gradient-brand text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px); background-size: 30px 30px;"></div>
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 relative">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/20 text-brand-gold text-sm font-bold mb-4">
+            ⭐ EST. ACADEMY
+          </div>
+          <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">
+            سجّل ابنك في
+            <span class="text-gradient-gold">أكاديمية Fast 1</span>
+          </h1>
+          <p class="text-lg text-slate-200 mb-6">
+            تدريبات احترافية في كرة القدم، السباحة، الكاراتيه، الجمباز، والمزيد لجميع الأعمار.
+            تسجيل إلكتروني سريع وسهل في دقائق.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/register" class="px-6 py-3 rounded-lg bg-brand-gold text-brand-900 font-bold hover:bg-yellow-400 transition shadow-lg">
+              ابدأ التسجيل الآن ←
+            </a>
+            <a href="/schedule" class="px-6 py-3 rounded-lg border-2 border-white/30 hover:bg-white/10 transition font-bold">
+              عرض جدول المواعيد
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-300">
+            <div class="flex items-center gap-2">✓ <span>تسجيل إلكتروني</span></div>
+            <div class="flex items-center gap-2">✓ <span>تأكيد فوري</span></div>
+            <div class="flex items-center gap-2">✓ <span>دفع آمن</span></div>
+          </div>
+        </div>
+        <div class="hidden md:flex justify-center">
+          <div class="relative w-72 h-72 rounded-full bg-brand-gold/20 flex items-center justify-center">
+            <div class="text-9xl">⚽</div>
+            <div class="absolute -top-4 -right-4 text-6xl">🏊</div>
+            <div class="absolute -bottom-2 -left-4 text-6xl">🥋</div>
+            <div class="absolute top-1/2 -left-8 text-5xl">🤸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- معلومات هامة -->
+  <section class="bg-amber-50 border-y border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <div class="flex items-start gap-3">
+        <div class="text-amber-600 text-2xl">⚠️</div>
+        <div class="text-sm text-amber-900">
+          <strong class="block mb-1">معلومات هامة:</strong>
+          <ul class="space-y-1 list-disc mr-5">
+            <li>الالتزام بمواعيد الفئات السنية للجدول وكرة القدم.</li>
+            <li><%= settings.program_start_note %>.</li>
+            <li>يرجى الحضور قبل موعد التدريب بعشر دقائق على الأقل.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الرياضات المتاحة -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-black text-brand-900 mb-2">الرياضات المتاحة</h2>
+      <p class="text-slate-600">اختر الرياضة المناسبة لك أو لطفلك</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <% sports.forEach(function(sp) { %>
+        <a href="/register?sport=<%= sp.id %>" class="group bg-white rounded-xl p-5 card-shadow hover:shadow-lg hover:-translate-y-1 transition border border-slate-100">
+          <div class="text-4xl mb-3"><%= sp.icon %></div>
+          <h3 class="font-bold text-brand-900 mb-1"><%= sp.name_ar %></h3>
+          <p class="text-xs text-slate-500 mb-2"><%= sp.description %></p>
+          <div class="text-sm font-bold text-brand-gold"><%= sp.monthly_price %> ريال / شهر</div>
+        </a>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- خطوات التسجيل -->
+  <section class="bg-slate-100 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-black text-brand-900 mb-2">كيف تسجّل في 3 خطوات</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <% [
+          ['1', '📝', 'املأ النموذج', 'أدخل بيانات ولي الأمر والطالب، واختر الرياضة المناسبة.'],
+          ['2', '🕐', 'اختر الموعد', 'النظام يعرض لك المواعيد المتاحة حسب العمر والجنس.'],
+          ['3', '💳', 'ادفع وأكّد', 'حوّل المبلغ على الحساب البنكي وارفع الإيصال، ستصلك رسالة تأكيد.']
+        ].forEach(function(step) { %>
+          <div class="bg-white rounded-xl p-6 card-shadow text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-brand-gold text-brand-900 flex items-center justify-center font-black text-xl mb-3"><%= step[0] %></div>
+            <div class="text-4xl mb-3"><%= step[1] %></div>
+            <h3 class="font-bold text-brand-900 mb-2 text-lg"><%= step[2] %></h3>
+            <p class="text-sm text-slate-600"><%= step[3] %></p>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

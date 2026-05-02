@@ -1,0 +1,59 @@
+<% const pageTitle = 'المواعيد والسعات'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-admin') %>
+
+<main class="flex-1 max-w-7xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-black text-brand-900 mb-4">المواعيد والسعات (<%= slots.length %>)</h1>
+
+  <div class="bg-white rounded-xl card-shadow overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th class="text-right p-3">الرياضة</th>
+            <th class="text-right p-3">الأيام</th>
+            <th class="text-right p-3">الوقت</th>
+            <th class="text-right p-3">العمر</th>
+            <th class="text-right p-3">الجنس</th>
+            <th class="text-right p-3">السعة</th>
+            <th class="text-right p-3">المسجَّل</th>
+            <th class="text-right p-3">المتبقي</th>
+            <th class="text-right p-3">إجراء</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          <% slots.forEach(function(s) { %>
+            <tr class="hover:bg-slate-50 <%= s.active ? '' : 'opacity-50' %>">
+              <td class="p-3"><%= s.sport_icon %> <strong><%= s.sport_name %></strong></td>
+              <td class="p-3 text-xs"><%= helpers.DAY_LABELS[s.day_group] %></td>
+              <td class="p-3 text-xs whitespace-nowrap"><%= helpers.formatTime(s.start_time) %> - <%= helpers.formatTime(s.end_time) %></td>
+              <td class="p-3 text-xs"><%= s.age_min || '?' %> - <%= s.age_max || '?' %></td>
+              <td class="p-3 text-xs"><%= helpers.GENDER_LABELS[s.gender] %></td>
+              <td class="p-3">
+                <form method="POST" action="/admin/slots/<%= s.id %>/capacity" class="flex items-center gap-1">
+                  <input type="number" name="capacity" value="<%= s.capacity %>" min="1" max="200"
+                    class="w-16 px-2 py-1 rounded border border-slate-300 text-center">
+                  <input type="hidden" name="active" value="<%= s.active %>">
+                  <button class="px-2 py-1 bg-brand-600 text-white rounded text-xs">حفظ</button>
+                </form>
+              </td>
+              <td class="p-3 font-bold"><%= s.taken %></td>
+              <td class="p-3 font-bold <%= s.remaining <= 3 ? 'text-red-600' : 'text-emerald-600' %>"><%= s.remaining %></td>
+              <td class="p-3">
+                <form method="POST" action="/admin/slots/<%= s.id %>/capacity" class="inline">
+                  <input type="hidden" name="capacity" value="<%= s.capacity %>">
+                  <input type="hidden" name="active" value="<%= s.active ? '0' : '1' %>">
+                  <button class="text-xs px-2 py-1 rounded <%= s.active ? 'bg-amber-500 text-white' : 'bg-emerald-500 text-white' %>">
+                    <%= s.active ? 'تعطيل' : 'تفعيل' %>
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer-admin') %>

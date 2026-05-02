@@ -1,0 +1,28 @@
+<footer class="gradient-brand text-white mt-16">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <h3 class="text-brand-gold font-bold text-lg mb-2"><%= settings.academy_name %></h3>
+        <p class="text-slate-200"><%= settings.branch_name %></p>
+        <p class="mt-2 text-slate-300">المدير الفني: <%= settings.director %></p>
+      </div>
+      <div>
+        <h3 class="text-brand-gold font-bold mb-2">للتواصل</h3>
+        <p>📞 <a href="tel:<%= settings.phone %>" class="hover:text-brand-gold"><%= settings.phone %></a></p>
+      </div>
+      <div>
+        <h3 class="text-brand-gold font-bold mb-2">روابط</h3>
+        <ul class="space-y-1">
+          <li><a class="hover:text-brand-gold" href="/schedule">جدول المواعيد</a></li>
+          <li><a class="hover:text-brand-gold" href="/register">التسجيل</a></li>
+          <li><a class="hover:text-brand-gold" href="/lookup">الاستعلام عن طلب</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 mt-6 pt-4 text-center text-slate-300 text-xs">
+      © <%= new Date().getFullYear() %> <%= settings.academy_name %> — نظام تسجيل إلكتروني
+    </div>
+  </div>
+</footer>
+</body>
+</html>

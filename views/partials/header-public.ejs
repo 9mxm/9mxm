@@ -1,0 +1,28 @@
+<header class="gradient-brand text-white sticky top-0 z-50 shadow-lg">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center text-brand-900 font-black text-lg">F1</div>
+        <div>
+          <div class="font-bold text-sm leading-tight"><%= settings.academy_name %></div>
+          <div class="text-xs text-slate-300 leading-tight"><%= settings.branch_name %></div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm">
+        <a href="/" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/' ? 'bg-white/10 text-brand-gold' : '' %>">الرئيسية</a>
+        <a href="/schedule" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/schedule' ? 'bg-white/10 text-brand-gold' : '' %>">الجدول</a>
+        <a href="/lookup" class="px-3 py-2 rounded hover:bg-white/10 <%= path === '/lookup' ? 'bg-white/10 text-brand-gold' : '' %>">استعلام</a>
+        <a href="/register" class="mr-2 px-4 py-2 rounded-lg bg-brand-gold text-brand-900 font-bold hover:bg-yellow-400 transition">سجّل الآن</a>
+      </nav>
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded hover:bg-white/10" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobileMenu" class="md:hidden hidden border-t border-white/10 py-2 space-y-1">
+      <a href="/" class="block px-3 py-2 rounded hover:bg-white/10">الرئيسية</a>
+      <a href="/schedule" class="block px-3 py-2 rounded hover:bg-white/10">الجدول</a>
+      <a href="/lookup" class="block px-3 py-2 rounded hover:bg-white/10">استعلام عن طلب</a>
+      <a href="/register" class="block px-3 py-2 rounded bg-brand-gold text-brand-900 font-bold text-center">سجّل الآن</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,40 @@
+<% const pageTitle = 'الرياضات'; %>
+<%- include('../partials/head') %>
+<%- include('../partials/header-admin') %>
+
+<main class="flex-1 max-w-6xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-black text-brand-900 mb-4">الرياضات (<%= sports.length %>)</h1>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% sports.forEach(function(s) { %>
+      <div class="bg-white rounded-xl card-shadow p-5 <%= s.active ? '' : 'opacity-60' %>">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-3xl"><%= s.icon %></span>
+            <div>
+              <h3 class="font-bold text-brand-900"><%= s.name_ar %></h3>
+              <div class="text-xs text-slate-500"><%= s.slots_count %> موعد · <%= s.registrations_count %> طالب</div>
+            </div>
+          </div>
+        </div>
+        <form method="POST" action="/admin/sports/<%= s.id %>/update" class="space-y-2">
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-600">السعر:</label>
+            <input type="number" name="monthly_price" value="<%= s.monthly_price %>" min="0"
+              class="flex-1 px-2 py-1 rounded border border-slate-300 text-sm">
+            <span class="text-xs text-slate-500">ر.س/شهر</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select name="active" class="flex-1 px-2 py-1 rounded border border-slate-300 text-sm">
+              <option value="1" <%= s.active ? 'selected' : '' %>>مفعّل</option>
+              <option value="0" <%= !s.active ? 'selected' : '' %>>معطّل</option>
+            </select>
+            <button class="px-3 py-1 bg-brand-600 text-white rounded text-xs font-bold">حفظ</button>
+          </div>
+        </form>
+      </div>
+    <% }); %>
+  </div>
+</main>
+
+<%- include('../partials/footer-admin') %>
