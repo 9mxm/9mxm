@@ -73,7 +73,17 @@ app.use((err, req, res, next) => {
   res.status(500).render('error', { message: err.message || 'حدث خطأ في الخادم', code: 500 });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 الخادم يعمل على http://localhost:${PORT}`);
-  console.log(`👤 لوحة الإدارة: http://localhost:${PORT}/admin/login`);
+app.listen(PORT, '0.0.0.0', () => {
+  const os = require('os');
+  const nets = os.networkInterfaces();
+  console.log(`🚀 الخادم يعمل على المنفذ ${PORT}`);
+  console.log(`   - محلي:     http://localhost:${PORT}`);
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name]) {
+      if (net.family === 'IPv4' && !net.internal) {
+        console.log(`   - شبكة:     http://${net.address}:${PORT}  ← افتح من الجوال`);
+      }
+    }
+  }
+  console.log(`👤 لوحة الإدارة: /admin/login`);
 });
